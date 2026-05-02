@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="title desc">
+  <title id="title">Hack The What shirt</title>
+  <desc id="desc">A black T-shirt with a small Hack The What mark.</desc>
+  <path fill="#111827" d="M126 43h108l58 31 38 82-67 30-20-40v162H117V146l-20 40-67-30 38-82 58-31Z"/>
+  <path fill="#202938" d="M126 43c7 29 26 45 54 45s47-16 54-45h-33c-3 10-10 15-21 15s-18-5-21-15h-33Z"/>
+  <path fill="#06d6a0" d="M132 194h96v15h-96z"/>
+  <path fill="#ffd166" d="M132 224h70v15h-70z"/>
+  <path fill="#ef476f" d="M215 224h13v15h-13z"/>
+  <path fill="#118ab2" d="M132 254h96v15h-96z"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "hack-the-what",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static frontend for Hack The What.",
+  "scripts": {
+    "start": "http-server public -p 8011 -a 0.0.0.0 -c-1",
+    "dev": "npm start",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}
