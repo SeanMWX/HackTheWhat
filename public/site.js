@@ -1,5 +1,7 @@
 import { openExperience } from './experience.js';
 import { renderPiece } from './pieces.js';
+import { createCarousel } from './carousel.js';
+import { enableCollection } from './collection.js';
 
 const lookbook = document.querySelector('#lookbook');
 const collection = document.querySelector('#collection');
@@ -7,9 +9,12 @@ const piece = document.querySelector('#piece');
 const header = document.querySelector('.masthead');
 const collectionLink = header.querySelector('a[href="#collection"]');
 const menu = document.querySelector('#menu');
+const carousel = createCarousel(document.querySelector('#rack'));
 const compact = matchMedia('(max-width: 700px)');
+enableCollection(collection);
 const homepageTitle = document.title;
 const titles = new Map([
+  ['implicit', 'Implicit — HackTheWhat'],
   ['afterimage', 'Afterimage — HackTheWhat'],
   ['hackthewhat', 'HackTheWhat — HTW 001'],
 ]);
@@ -52,8 +57,8 @@ function showRoute() {
     piece.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } else if (wasPiece || id) {
-    const section = [lookbook, document.querySelector('#original'), collection, document.querySelector('#about')]
-      .find(el => el.id === id);
+    carousel.restore(id, history.state?.campaign);
+    const section = Array.from(lookbook.children).find(el => id && el.id === id);
     if (history.state?.lookbookY != null) {
       window.scrollTo(0, history.state.lookbookY);
     } else {
@@ -74,7 +79,10 @@ document.addEventListener('click', event => {
   if (!link) return;
   if (menu.open) menu.close();
   if (piece.hidden && titles.has(link.hash.slice(1))) {
-    history.replaceState({ lookbookY: window.scrollY }, '');
+    history.replaceState({ lookbookY: window.scrollY, campaign: carousel.index }, '');
+  } else if (link.hash === '#meow' && location.hash === link.hash) {
+    carousel.restore('meow');
+    lookbook.scrollIntoView();
   }
 });
 

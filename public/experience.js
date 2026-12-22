@@ -20,7 +20,7 @@ function createExperience() {
           <span aria-hidden="true"></span>开始体验
         </button>
       </div>
-      <a class="experience-back" href="#lookbook">返回画报</a>
+      <a class="experience-back" href="#meow">返回画报</a>
     </section>
     <section class="experience-watch" hidden>
       <img src="/images/meow.png" alt="眯眼笑的猫，鼻子上方有一个小白点" width="1254" height="1254">
@@ -32,7 +32,7 @@ function createExperience() {
     </section>
     <section class="experience-wall" aria-label="画面已变白，请看中央的小点" hidden>
       <button class="experience-replay">再试一次 <span aria-hidden="true">↻</span></button>
-      <a class="experience-back" href="#lookbook">回到画报 <span aria-hidden="true">↖</span></a>
+      <a class="experience-back" href="#meow">回到画报 <span aria-hidden="true">↖</span></a>
     </section>
     <button class="experience-close" aria-label="关闭后像体验"></button>`;
 

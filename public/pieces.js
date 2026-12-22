@@ -1,4 +1,11 @@
 const pieces = {
+  implicit: {
+    code: 'HTW—003',
+    type: 'GRAPHIC TEE',
+    name: 'Implicit',
+    copy: '把这行方程画出来。',
+    print: '暖白色像素方程 (x² + y² − 1)³ − x²y³ = 0 和下方的朱红色像素心',
+  },
   afterimage: {
     code: 'HTW—002',
     type: 'AFTERIMAGE TEE',
