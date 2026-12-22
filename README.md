@@ -1,37 +1,33 @@
-# Hack The What
+# HackTheWhat
 
-A tiny static frontend. The project is managed with npm, runs in Docker by default, and can also be started locally with npm.
+Static clothing lookbook for the Afterimage (002) and HackTheWhat (001) tees. Each gallery switches between front and back views, with a matching close-up and model photo for each side. The site also includes a 25-second afterimage experiment. It has no checkout or backend.
 
-URL:
-
-<http://localhost:8011>
+Open [the lookbook](http://localhost:8011/), [the collection](http://localhost:8011/#collection), [Afterimage](http://localhost:8011/#afterimage) or [HackTheWhat](http://localhost:8011/#hackthewhat).
 
 ## Requirements
 
-- Docker
-- Docker Compose
-- Node.js and npm, for local development
+- Docker with Compose, or Node.js with npm for local development
 
 ## Start With Docker
 
-Recommended startup path:
+To start the container or pick up edits to `public/`, rebuild and start it.
 
 ```powershell
-npm run docker:up
+docker compose up --build -d
 ```
 
-Stop the service:
+To stop it, run
 
 ```powershell
-npm run docker:down
+docker compose down
 ```
 
 ## Local Npm
 
-For local development without Docker:
+To work locally, stop the container first to free port 8011. With the local server running, refresh the browser to see file changes.
 
 ```powershell
-npm install
+npm ci
 npm start
 ```
 
@@ -48,12 +44,17 @@ npm run docker:down
 
 ```text
 public/
-  index.html
-  styles.css
-  shirt.svg
+  index.html         Lookbook, collection, about and navigation
+  styles.css         Typography and responsive layouts
+  site.js            Navigation and URL fragments
+  pieces.js, pieces.css
+  experience.js, experience.css
+  images/            WebP photos and the original meow.png artwork
+  fonts/             Bodoni Moda and Inter Tight with OFL licenses
+  htw.png            HTW brand mark and favicon
 Dockerfile
 compose.yaml
 package.json
 ```
 
-The Docker container also starts the site through `npm start`. The exposed port is `8011`.
+Serve `public/` at the site root. The URL fragments work on a static server without rewrite rules. The desktop and phone layouts use separate campaign images at the 700px breakpoint.

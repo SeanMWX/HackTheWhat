@@ -1,0 +1,343 @@
+#piece {
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  overflow: clip;
+  color: #141313;
+  background: linear-gradient(120deg, #d0ccca 0%, #c7c3c2 61%, #cecac9);
+}
+
+.piece-layout {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 57.6% 36.3%;
+  column-gap: 2.6%;
+  /* Fit the 1203 × 1307 hanging photo at 57.6% of the layout width. */
+  width: min(100%, max(960px, 100svh * 1203 / 1307 / .576));
+  margin: auto;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+}
+
+.piece-main {
+  position: relative;
+  width: 100%;
+  align-self: start;
+  cursor: zoom-in;
+}
+
+.piece-main > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent),
+    linear-gradient(black 95%, transparent);
+  mask-composite: intersect;
+}
+
+/* Continue the hanging wire on screens taller than the studio photograph. */
+@media (min-width: 701px) {
+  .piece-main::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 51.65%;
+    width: .22cqw;
+    height: 100vh;
+    background: linear-gradient(90deg, #363433, #a29f9c, #494643);
+  }
+}
+
+.piece-zoom {
+  position: absolute;
+  bottom: 4.65%;
+  left: 4.65%;
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  font-size: max(14px, 1.24cqw);
+}
+
+.piece-zoom span {
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  aspect-ratio: 1;
+  border: 1.5px solid;
+  border-radius: 50%;
+  font: 1em / 1 Arial, sans-serif;
+}
+
+.piece-info {
+  padding-block: 10.4cqw 4cqw;
+}
+
+.piece-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.piece-sides {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  margin-block: -10px;
+  font-size: max(14px, 1.22cqw);
+}
+
+.piece-sides button {
+  min-width: max(44px, 2.8em);
+  min-height: 44px;
+  color: #565250;
+  letter-spacing: .06em;
+}
+
+.piece-sides button[aria-pressed="true"] {
+  color: #141313;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .4em;
+}
+
+.piece-code {
+  margin-left: .72em;
+  font: max(11px, 1.26cqw) / 1.2 var(--mono);
+  letter-spacing: .06em;
+}
+
+.piece-code span {
+  margin-inline: .8em;
+}
+
+.piece-info .piece-name {
+  margin-top: 1.45cqw;
+  padding-bottom: 2.25cqw;
+  border-bottom: 1px solid #15141488;
+  font-size: 5.96cqw;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+
+.piece-name span {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-style: normal;
+  letter-spacing: .12em;
+  -webkit-text-stroke: .02em;
+}
+
+.piece-copy {
+  margin-block: 2.1cqw 2.75cqw;
+  font-size: max(15px, 1.78cqw);
+  line-height: 1.4;
+  letter-spacing: .06em;
+  -webkit-text-stroke: .018em;
+}
+
+.piece-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5.25%;
+}
+
+.piece-photos button {
+  text-align: left;
+  font-size: max(13px, 1.25cqw);
+  line-height: 1.35;
+  letter-spacing: .06em;
+  cursor: zoom-in;
+}
+
+.piece-thumb {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: .94;
+  margin-bottom: .6em;
+}
+
+.piece-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.piece-photos button:last-child img {
+  object-position: center top;
+}
+
+.piece-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .48em;
+  margin-top: 3.75cqw;
+  padding-bottom: .12em;
+  border-bottom: 1.5px solid;
+  font-size: max(18px, 2.18cqw);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.piece-action .display {
+  font-size: 1.1em;
+}
+
+@media (hover: hover) {
+  .piece-main:hover .piece-zoom span {
+    background: #141313;
+    color: #fff;
+    border-color: #141313;
+  }
+
+  .piece-sides button:hover { color: #141313; }
+
+  .piece-action:hover {
+    opacity: .68;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .piece-photos img {
+    transition: transform .45s ease;
+  }
+
+  .piece-photos button:hover img {
+    transform: scale(1.055);
+  }
+}
+
+@media (701px <= width <= 820px) {
+  .piece-code { margin-left: 0; font-size: 10px; }
+  .piece-code span { margin-inline: .25em; }
+}
+
+@media (max-width: 700px) {
+  #piece {
+    align-content: start;
+    background: #d3cfce;
+  }
+
+  .piece-layout {
+    display: block;
+  }
+
+  .piece-main {
+    display: block;
+    width: 90%;
+    margin: 9% auto 0;
+  }
+
+  .piece-main > img {
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 93%, transparent),
+      linear-gradient(transparent, black 8%, black 95%, transparent);
+  }
+
+  .piece-zoom {
+    left: 2%;
+    font-size: max(12px, 3.1cqw);
+  }
+
+  .piece-info {
+    padding: 2.4cqw 6.8cqw max(3.6cqw, env(safe-area-inset-bottom));
+  }
+
+  .piece-code {
+    margin-left: 0;
+    font-size: max(10px, 3.1cqw);
+  }
+
+  .piece-sides {
+    font-size: max(14px, 3.7cqw);
+  }
+
+  .piece-info .piece-name {
+    margin-top: 1.8cqw;
+    padding-bottom: 3.5cqw;
+    font-size: 12.9cqw;
+  }
+
+  .piece-copy {
+    margin-block: 2.3cqw 4cqw;
+    font-size: max(14px, 4.05cqw);
+  }
+
+  .piece-photos button {
+    font-size: max(13px, 3.15cqw);
+  }
+
+  .piece-thumb {
+    aspect-ratio: 1.15;
+    margin-bottom: .45em;
+  }
+
+  .piece-action {
+    margin-top: 4cqw;
+    font-size: max(18px, 5.1cqw);
+  }
+}
+
+/* Full-screen gallery */
+.piece-gallery {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #111;
+  color: #fafafa;
+}
+
+.piece-gallery[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.piece-close {
+  justify-self: end;
+  margin: max(6px, env(safe-area-inset-top)) 2vw 6px;
+  width: 44px;
+  height: 44px;
+  font: 32px / 1 Arial, sans-serif;
+}
+
+.piece-stage {
+  container-type: size;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.piece-surface {
+  flex: none;
+  width: min(100cqw, 100cqh * var(--ratio, 1));
+  margin: auto;
+  cursor: zoom-in;
+}
+
+.piece-surface.is-zoomed {
+  width: min(200cqw, 200cqh * var(--ratio, 1));
+  cursor: zoom-out;
+}
+
+.piece-surface img {
+  display: block;
+  width: 100%;
+}
+
+.piece-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  font-size: 15px;
+  letter-spacing: .08em;
+}
+
+.piece-tools button {
+  width: 48px;
+  height: 48px;
+  font-size: 26px;
+}
