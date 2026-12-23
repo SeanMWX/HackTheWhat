@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101010">
-  <meta name="description" content="HackTheWhat 服装画报。003 Implicit，把它画出来。002 Afterimage，猫跑到墙上去了。001 HackTheWhat，对世界保持质疑。">
+  <meta name="description" content="{{description}}">
   <title>HackTheWhat — 服装画报</title>
   <link rel="icon" href="/htw.png" type="image/png">
   <link rel="preload" href="/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/pieces.css">
   <link rel="stylesheet" href="/experience.css">
+  <script id="catalog" type="application/json">{{catalog}}</script>
   <script type="module" src="/site.js"></script>
 </head>
 <body>
@@ -53,60 +54,7 @@
     <section id="rack" aria-roledescription="轮播" aria-label="服装画报">
       <div class="window">
         <div class="rail">
-          <article class="frame item-003" aria-labelledby="implicit-title">
-            <picture>
-              <source media="(max-width: 700px) and (orientation: portrait)" srcset="/images/implicit-mobile.webp" width="900" height="1024">
-              <img src="/images/implicit.webp" width="1536" height="1024" fetchpriority="high" draggable="false"
-                   alt="两位模特展示黑色短袖，左胸是 HTW 猫头小标，背面是像素方程和红心">
-            </picture>
-            <div class="coverText">
-              <p class="issue">NO.003 <span>/</span> 隐式</p>
-              <h2 class="display" lang="en" id="implicit-title">Implicit</h2>
-              <p class="claim">把它画出来。</p>
-              <div class="more">
-                <a class="view-piece" href="#implicit" aria-label="查看单品 Implicit">
-                  查看单品 <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
-                </a>
-              </div>
-            </div>
-          </article>
-          <article class="frame item-002" data-route="meow" aria-labelledby="meow-title" inert>
-            <picture>
-              <source media="(max-width: 700px) and (orientation: portrait)" srcset="/images/afterimage-mobile.webp">
-              <img src="/images/afterimage.webp" width="1586" height="992" fetchpriority="low" draggable="false"
-                   alt="聚光灯下，黑 T 背面的猫眯着眼睛，墙上投下一只猫的侧影">
-            </picture>
-            <div class="coverText">
-              <p class="issue" lang="en">NO.002 <span>/</span> MEOW~!</p>
-              <h2 class="display" lang="en" id="meow-title">Afterimage</h2>
-              <p class="claim">猫跑到墙上去了。</p>
-              <div class="more">
-                <a class="view-piece" href="#afterimage" aria-label="查看单品 Afterimage">
-                  查看单品 <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
-                </a>
-                <button data-experiment aria-haspopup="dialog" aria-label="试试看，25 秒后像体验">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg>试试看
-                </button>
-              </div>
-            </div>
-          </article>
-          <article class="frame item-001" data-route="original" aria-labelledby="original-title" inert>
-            <picture>
-              <source media="(max-width: 700px) and (orientation: portrait)" srcset="/images/hackthewhat-mobile.webp">
-              <img src="/images/hackthewhat.webp" width="1586" height="992" fetchpriority="low" draggable="false"
-                   alt="空礼堂里，模特面向无人讲台，黑色 T 恤背面印着 HackTheWhat 和四色像素问号">
-            </picture>
-            <div class="coverText">
-              <p class="issue" lang="en">NO.001 <span>/</span> ORIGINAL</p>
-              <h2 class="display" lang="en" id="original-title">HackTheWhat</h2>
-              <p class="claim">对世界保持质疑。</p>
-              <div class="more">
-                <a class="view-piece" href="#hackthewhat" aria-label="查看单品 HackTheWhat">
-                  查看单品 <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
-                </a>
-              </div>
-            </div>
-          </article>
+          {{slides}}
         </div>
       </div>
       <div class="pager" role="group" aria-label="画报控制">
@@ -125,24 +73,7 @@
         <h2 id="collection-title" class="display" lang="en">Collection</h2>
       </div>
       <div class="collection-grid">
-        <a href="#implicit">
-          <img src="/images/implicit-flat.webp" width="1202" height="1202" loading="lazy" alt="Implicit 像素方程和红心黑 T 背面">
-          <h3 class="display" lang="en">
-            <span>003</span> Implicit <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
-          </h3>
-        </a>
-        <a href="#afterimage">
-          <img src="/images/afterimage-flat.webp" width="560" height="559" loading="lazy" alt="猫咪印花黑 T">
-          <h3 class="display" lang="en">
-            <span>002</span> Afterimage <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
-          </h3>
-        </a>
-        <a href="#hackthewhat">
-          <img src="/images/hackthewhat-flat.webp" width="1254" height="1254" loading="lazy" alt="HackTheWhat 四色像素问号黑 T 背面">
-          <h3 class="display" lang="en">
-            <span>001</span> HackTheWhat <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg>
-          </h3>
-        </a>
+        {{cards}}
       </div>
       <span class="sr-only" role="status"></span>
     </section>

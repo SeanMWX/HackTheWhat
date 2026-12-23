@@ -1,0 +1,10 @@
+{
+  "slug": "implicit",
+  "name": "Implicit",
+  "label": "隐式",
+  "claim": "把它画出来。",
+  "story": "把这行方程画出来。",
+  "print": "暖白色像素方程 (x² + y² − 1)³ − x²y³ = 0 和下方的朱红色像素心",
+  "bannerAlt": "两位模特展示黑色短袖，左胸是 HTW 猫头小标，背面是像素方程和红心",
+  "flatAlt": "Implicit 像素方程和红心黑 T 背面"
+}

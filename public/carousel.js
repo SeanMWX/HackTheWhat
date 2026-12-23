@@ -18,6 +18,12 @@ export function createCarousel(rack) {
   let playing = !reduced.matches;
   let progress;
   let dragging = false;
+  let transitions = [];
+
+  function stopTransition() {
+    transitions.forEach(animation => animation.cancel());
+    transitions = [];
+  }
 
   const markers = slides.map((slide, i) => {
     const button = document.createElement('button');
@@ -61,23 +67,32 @@ export function createCarousel(rack) {
     const moveFocus = rail.contains(document.activeElement);
     const previous = current;
     current = index;
-    rail.getAnimations().forEach(animation => animation.cancel());
+    stopTransition();
     rail.style.transform = '';
 
-    // Keep the previous and next photographs either side of the active one.
-    // Animate the rail from its last visual position without cloning links.
+    // Keep neighbours in their real slots, even after jumping several covers.
+    const firstMarker = Math.max(0, Math.min(current - 2, count - 5));
     slides.forEach((slide, i) => {
       const position = wrap(i - current);
-      const slot = i === previous ? -direction : position === count - 1 ? -1 : position;
+      const slot = position === count - 1 ? -1 : position;
       slide.style.transform = `translateX(${slot * 100}%)`;
       slide.inert = i !== current;
+      markers[i].hidden = i < firstMarker || i >= firstMarker + 5;
       markers[i].setAttribute('aria-pressed', String(i === current));
     });
     if (!instant && !reduced.matches && (direction || offset)) {
-      rail.animate([
-        { transform: `translateX(calc(${direction * 100}% + ${offset}px))` },
-        { transform: 'translateX(0)' },
-      ], { duration: direction ? 680 : 250, easing: 'cubic-bezier(.22,.74,.18,1)' });
+      const timing = { duration: direction ? 680 : 250, easing: 'cubic-bezier(.22,.74,.18,1)' };
+      if (distance > 1 && distance < count - 1) {
+        transitions = [
+          slides[previous].animate({ transform: ['translateX(0)', `translateX(${-direction * 100}%)`] }, timing),
+          slides[current].animate({ transform: [`translateX(${direction * 100}%)`, 'translateX(0)'] }, timing),
+        ];
+      } else {
+        transitions = [rail.animate([
+          { transform: `translateX(calc(${direction * 100}% + ${offset}px))` },
+          { transform: 'translateX(0)' },
+        ], timing)];
+      }
     }
     page.textContent = number(current + 1);
     if (moveFocus && direction) slides[current].querySelector('a').focus({ preventScroll: true });
@@ -102,7 +117,7 @@ export function createCarousel(rack) {
       syncClock();
     },
     move(dx) {
-      rail.getAnimations().forEach(animation => animation.cancel());
+      stopTransition();
       rail.style.transform = `translateX(${dx}px)`;
     },
     end(step, offset) {

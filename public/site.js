@@ -13,11 +13,8 @@ const carousel = createCarousel(document.querySelector('#rack'));
 const compact = matchMedia('(max-width: 700px)');
 enableCollection(collection);
 const homepageTitle = document.title;
-const titles = new Map([
-  ['implicit', 'Implicit — HackTheWhat'],
-  ['afterimage', 'Afterimage — HackTheWhat'],
-  ['hackthewhat', 'HackTheWhat — HTW 001'],
-]);
+const catalog = JSON.parse(document.querySelector('#catalog').textContent);
+const products = new Map(catalog.map(product => [product.slug, product]));
 
 function updateHeader() {
   const { top, bottom } = collection.getBoundingClientRect();
@@ -42,18 +39,19 @@ function showRoute() {
     history.replaceState(history.state, '', '#hackthewhat');
   }
   const id = location.hash.slice(1);
-  const isPiece = titles.has(id);
+  const product = products.get(id);
+  const isPiece = Boolean(product);
   const wasPiece = !piece.hidden;
   menu.close();
   lookbook.hidden = isPiece;
   piece.hidden = !isPiece;
   document.body.classList.toggle('is-detail', isPiece);
-  document.title = titles.get(id) ?? homepageTitle;
+  document.title = product?.pageTitle ?? homepageTitle;
   if (isPiece) collectionLink.setAttribute('aria-current', 'page');
   else collectionLink.removeAttribute('aria-current');
 
   if (isPiece) {
-    renderPiece(piece, id);
+    renderPiece(piece, product, products.get(product.next));
     piece.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } else if (wasPiece || id) {
@@ -78,7 +76,7 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link) return;
   if (menu.open) menu.close();
-  if (piece.hidden && titles.has(link.hash.slice(1))) {
+  if (piece.hidden && products.has(link.hash.slice(1))) {
     history.replaceState({ lookbookY: window.scrollY, campaign: carousel.index }, '');
   } else if (link.hash === '#meow' && location.hash === link.hash) {
     carousel.restore('meow');

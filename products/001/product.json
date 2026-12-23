@@ -1,0 +1,12 @@
+{
+  "slug": "hackthewhat",
+  "name": "HackTheWhat",
+  "label": "ORIGINAL",
+  "claim": "对世界保持质疑。",
+  "print": "白色 HackTheWhat 字标和下方的四色像素问号",
+  "bannerAlt": "空礼堂里，模特面向无人讲台，黑色 T 恤背面印着 HackTheWhat 和四色像素问号",
+  "flatAlt": "HackTheWhat 四色像素问号黑 T 背面",
+  "pageTitle": "HackTheWhat — HTW 001",
+  "route": "original",
+  "next": "afterimage"
+}

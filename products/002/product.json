@@ -1,0 +1,14 @@
+{
+  "slug": "afterimage",
+  "name": "Afterimage",
+  "label": "MEOW~!",
+  "claim": "猫跑到墙上去了。",
+  "detailName": "Meow~! 喵~!",
+  "type": "AFTERIMAGE TEE",
+  "story": "看它一会儿，再看看白墙。",
+  "print": "双圆框里的眯眼猫与白色手写字",
+  "bannerAlt": "聚光灯下，黑 T 背面的猫眯着眼睛，墙上投下一只猫的侧影",
+  "flatAlt": "猫咪印花黑 T",
+  "route": "meow",
+  "afterimage": true
+}
